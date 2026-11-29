@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">NUorderingsystem</string>
+    <string name="app_title">NU Ordering System</string>
+    <string name="app_subtitle">Welcome! Please login to continue.</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="logo_description">NU Ordering System logo</string>
+</resources>
