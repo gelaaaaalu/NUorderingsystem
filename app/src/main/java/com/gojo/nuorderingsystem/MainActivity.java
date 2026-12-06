@@ -1,5 +1,6 @@
 package com.gojo.nuorderingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -10,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Sample (demo) login credentials
     private static final String VALID_USERNAME = "student";
     private static final String VALID_PASSWORD = "nu12345";
 
@@ -23,12 +23,10 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Connect the Java variables to the XML components
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
-        // What happens when LOGIN is tapped
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -50,7 +48,12 @@ public class MainActivity extends AppCompatActivity {
                 } else if (username.equals(VALID_USERNAME) && password.equals(VALID_PASSWORD)) {
                     Toast.makeText(MainActivity.this,
                             "Login successful! Welcome, " + username + ".",
-                            Toast.LENGTH_LONG).show();
+                            Toast.LENGTH_SHORT).show();
+
+                    Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                    intent.putExtra("username", username);
+                    startActivity(intent);
+
                 } else {
                     Toast.makeText(MainActivity.this,
                             "Invalid username or password. Please try again.",
